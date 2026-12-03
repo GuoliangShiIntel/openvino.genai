@@ -16,7 +16,9 @@ using Votes = std::vector<std::pair<std::string, size_t>>;
 std::optional<std::string> weighted_vote(const Votes& votes, const std::vector<std::string>& ignored) {
     const auto tally = [&](bool skip_ignored) -> std::optional<std::string> {
         Votes totals;
-        for (const auto& [value, weight] : votes) {
+        for (const auto& vote : votes) {
+            const std::string& value = vote.first;
+            const size_t weight = vote.second;
             if (skip_ignored && std::find(ignored.begin(), ignored.end(), value) != ignored.end()) {
                 continue;
             }
